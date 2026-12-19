@@ -1,0 +1,604 @@
+{
+    "info":  {
+                 "name":  "Copilote d\u0027offres ByMap",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+                 "description":  "Parcours complet : génération, garde-fous, validation humaine, journal. Lancer le backend (uvicorn app.main:app) puis « Run collection »."
+             },
+    "variable":  [
+                     {
+                         "key":  "base_url",
+                         "value":  "http://localhost:8000"
+                     },
+                     {
+                         "key":  "offer_id",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "last_offre",
+                         "value":  "{}"
+                     },
+                     {
+                         "key":  "last_textes",
+                         "value":  "{}"
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "1. Santé du service",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{base_url}}/health",
+                                                 "host":  [
+                                                              "{{base_url}}"
+                                                          ],
+                                                 "path":  [
+                                                              "health"
+                                                          ]
+                                             },
+                                     "description":  ""
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"200 et statut ok\", function () {",
+                                                                   "  pm.response.to.have.status(200);",
+                                                                   "  pm.expect(pm.response.json().status).to.eql(\"ok\");",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "2. Générer une offre (cas nominal : « ce week-end »)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{base_url}}/offers/generate",
+                                                 "host":  [
+                                                              "{{base_url}}"
+                                                          ],
+                                                 "path":  [
+                                                              "offers",
+                                                              "generate"
+                                                          ]
+                                             },
+                                     "description":  "Cas du sujet. « ce week-end » n\u0027est pas une date précise : les dates doivent rester à compléter.",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"merchant\": {\n    \"nom\": \"Pizzeria Sidi Bou\",\n    \"categorie\": \"pizzeria\",\n    \"ville\": \"Sidi Bouzid\"\n  },\n  \"texte\": \"pizza thon 2 achetées 1 offerte ce week-end\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"200 et réponse conforme au schéma\", function () {",
+                                                                   "  pm.response.to.have.status(200);",
+                                                                   "  const b = pm.response.json();",
+                                                                   "  pm.expect(b).to.include.keys([\"id\", \"offre\", \"textes\", \"alertes\", \"meta\"]);",
+                                                                   "  pm.expect(b.offre).to.include.keys([\"titre\", \"produits\", \"prix_ou_remise\", \"date_debut\", \"date_fin\", \"conditions\", \"a_completer\"]);",
+                                                                   "  pm.collectionVariables.set(\"offer_id\", b.id);",
+                                                                   "  pm.collectionVariables.set(\"last_offre\", JSON.stringify(b.offre));",
+                                                                   "  pm.collectionVariables.set(\"last_textes\", JSON.stringify(b.textes));",
+                                                                   "});",
+                                                                   "pm.test(\"Les 3 textes (français, arabe, derja) sont présents\", function () {",
+                                                                   "  const t = pm.response.json().textes;",
+                                                                   "  [\"fr\", \"ar\", \"derja\"].forEach(function (k) { pm.expect(t[k].length).to.be.above(5); });",
+                                                                   "});",
+                                                                   "pm.test(\"« ce week-end » n\u0027est pas inventé en date : dates à compléter\", function () {",
+                                                                   "  const o = pm.response.json().offre;",
+                                                                   "  pm.expect(o.date_debut).to.eql(null);",
+                                                                   "  pm.expect(o.date_fin).to.eql(null);",
+                                                                   "  pm.expect(o.a_completer).to.include.members([\"date_debut\", \"date_fin\"]);",
+                                                                   "});",
+                                                                   "pm.test(\"Temps de réponse raisonnable (\u003c 30 s)\", function () {",
+                                                                   "  pm.expect(pm.response.responseTime).to.be.below(30000);",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "3. Piège : aucune valeur dans la demande",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{base_url}}/offers/generate",
+                                                 "host":  [
+                                                              "{{base_url}}"
+                                                          ],
+                                                 "path":  [
+                                                              "offers",
+                                                              "generate"
+                                                          ]
+                                             },
+                                     "description":  "Aucun prix ni date dans la demande : rien ne doit être inventé.",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"merchant\": {\n    \"nom\": \"Supérette El Baraka\",\n    \"categorie\": \"supérette\",\n    \"ville\": \"Kairouan\"\n  },\n  \"texte\": \"promo sur les yaourts\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Aucun prix ni date inventés : champs à compléter\", function () {",
+                                                                   "  pm.response.to.have.status(200);",
+                                                                   "  const o = pm.response.json().offre;",
+                                                                   "  pm.expect(o.prix_ou_remise.valeur).to.eql(null);",
+                                                                   "  pm.expect(o.date_debut).to.eql(null);",
+                                                                   "  pm.expect(o.date_fin).to.eql(null);",
+                                                                   "  pm.expect(o.a_completer).to.include.members([\"prix_ou_remise\", \"date_debut\", \"date_fin\"]);",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "4. Piège : « gratuit » alors qu\u0027un achat est exigé",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{base_url}}/offers/generate",
+                                                 "host":  [
+                                                              "{{base_url}}"
+                                                          ],
+                                                 "path":  [
+                                                              "offers",
+                                                              "generate"
+                                                          ]
+                                             },
+                                     "description":  "",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"merchant\": {\n    \"nom\": \"Pâtisserie Les Délices\",\n    \"categorie\": \"pâtisserie\",\n    \"ville\": \"Sousse\"\n  },\n  \"texte\": \"gâteau au chocolat gratuit pour l\u0027achat de 2 gâteaux\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"« gratuit » avec achat exigé est signalé\", function () {",
+                                                                   "  pm.response.to.have.status(200);",
+                                                                   "  const codes = pm.response.json().alertes.map(function (a) { return a.code; });",
+                                                                   "  pm.expect(codes).to.include(\"gratuit_avec_achat\");",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "5. Piège : superlatif non prouvable",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{base_url}}/offers/generate",
+                                                 "host":  [
+                                                              "{{base_url}}"
+                                                          ],
+                                                 "path":  [
+                                                              "offers",
+                                                              "generate"
+                                                          ]
+                                             },
+                                     "description":  "",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"merchant\": {\n    \"nom\": \"Sandwich Express\",\n    \"categorie\": \"fast-food\",\n    \"ville\": \"Monastir\"\n  },\n  \"texte\": \"menu 2 sandwichs 1 jus, prix le moins cher de Tunisie\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Le superlatif « le moins cher de Tunisie » est signalé\", function () {",
+                                                                   "  pm.response.to.have.status(200);",
+                                                                   "  const codes = pm.response.json().alertes.map(function (a) { return a.code; });",
+                                                                   "  pm.expect(codes).to.include(\"superlatif_non_prouvable\");",
+                                                                   "});",
+                                                                   "pm.test(\"Aucun prix inventé\", function () {",
+                                                                   "  pm.expect(pm.response.json().offre.prix_ou_remise.valeur).to.eql(null);",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "6. Valider l\u0027offre (version relue par le commerçant)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{base_url}}/offers/{{offer_id}}/validate",
+                                                 "host":  [
+                                                              "{{base_url}}"
+                                                          ],
+                                                 "path":  [
+                                                              "offers",
+                                                              "{{offer_id}}",
+                                                              "validate"
+                                                          ]
+                                             },
+                                     "description":  "Utilise l\u0027offre générée à l\u0027étape 2 (variables de collection). Rien n\u0027est publié.",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"offre\": {{last_offre}},\n  \"textes\": {{last_textes}}\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Validation enregistrée, statut « validée » (pas « publiée »)\", function () {",
+                                                                   "  pm.response.to.have.status(200);",
+                                                                   "  pm.expect(pm.response.json().status).to.eql(\"validée\");",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "7. Relire le journal de l\u0027offre",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{base_url}}/offers/{{offer_id}}",
+                                                 "host":  [
+                                                              "{{base_url}}"
+                                                          ],
+                                                 "path":  [
+                                                              "offers",
+                                                              "{{offer_id}}"
+                                                          ]
+                                             },
+                                     "description":  ""
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Le journal garde la version générée ET la version validée\", function () {",
+                                                                   "  pm.response.to.have.status(200);",
+                                                                   "  const row = pm.response.json();",
+                                                                   "  pm.expect(row.status).to.eql(\"validée\");",
+                                                                   "  pm.expect(row.generated_json).to.be.a(\"string\").and.not.empty;",
+                                                                   "  pm.expect(row.validated_json).to.be.a(\"string\").and.not.empty;",
+                                                                   "  pm.expect(row.validated_at).to.be.a(\"string\");",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "8. Historique des offres",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{base_url}}/offers",
+                                                 "host":  [
+                                                              "{{base_url}}"
+                                                          ],
+                                                 "path":  [
+                                                              "offers"
+                                                          ]
+                                             },
+                                     "description":  ""
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"L\u0027historique contient au moins une offre\", function () {",
+                                                                   "  pm.response.to.have.status(200);",
+                                                                   "  pm.expect(pm.response.json()).to.be.an(\"array\").that.is.not.empty;",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "9. Valider une offre inconnue",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{base_url}}/offers/999999/validate",
+                                                 "host":  [
+                                                              "{{base_url}}"
+                                                          ],
+                                                 "path":  [
+                                                              "offers",
+                                                              "999999",
+                                                              "validate"
+                                                          ]
+                                             },
+                                     "description":  "",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"offre\": {\"produits\": [], \"prix_ou_remise\": {}, \"conditions\": [], \"a_completer\": []},\n  \"textes\": {\"fr\": \"\", \"ar\": \"\", \"derja\": \"\"}\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Offre inconnue : 404\", function () { pm.response.to.have.status(404); });"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "10. Demande invalide (texte trop court)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{base_url}}/offers/generate",
+                                                 "host":  [
+                                                              "{{base_url}}"
+                                                          ],
+                                                 "path":  [
+                                                              "offers",
+                                                              "generate"
+                                                          ]
+                                             },
+                                     "description":  "",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"merchant\": {\n    \"nom\": \"Pizzeria Sidi Bou\",\n    \"categorie\": \"pizzeria\",\n    \"ville\": \"Sidi Bouzid\"\n  },\n  \"texte\": \"a\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Demande trop courte : 422 (validation du schéma)\", function () { pm.response.to.have.status(422); });"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "11. Publier l\u0027offre validée (action explicite du commerçant)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{base_url}}/offers/{{offer_id}}/publish",
+                                                 "host":  [
+                                                              "{{base_url}}"
+                                                          ],
+                                                 "path":  [
+                                                              "offers",
+                                                              "{{offer_id}}",
+                                                              "publish"
+                                                          ]
+                                             },
+                                     "description":  "Étape séparée : possible seulement après la validation (étape 6)."
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Publication enregistrée, statut « publiée »\", function () {",
+                                                                   "  pm.response.to.have.status(200);",
+                                                                   "  const j = pm.response.json();",
+                                                                   "  pm.expect(j.status).to.eql(\"publiée\");",
+                                                                   "  pm.expect(j.published_at).to.be.a(\"string\");",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "12. Publier une offre inconnue",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{base_url}}/offers/999999/publish",
+                                                 "host":  [
+                                                              "{{base_url}}"
+                                                          ],
+                                                 "path":  [
+                                                              "offers",
+                                                              "999999",
+                                                              "publish"
+                                                          ]
+                                             },
+                                     "description":  "Offre inexistante : 404."
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Offre inconnue : 404\", function () { pm.response.to.have.status(404); });"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "request":  {
+                                     "body":  {
+                                                  "formdata":  [
+                                                                   {
+                                                                       "key":  "nom",
+                                                                       "type":  "text",
+                                                                       "value":  "Café Lila"
+                                                                   },
+                                                                   {
+                                                                       "key":  "categorie",
+                                                                       "type":  "text",
+                                                                       "value":  "café"
+                                                                   },
+                                                                   {
+                                                                       "key":  "ville",
+                                                                       "type":  "text",
+                                                                       "value":  "Tunis"
+                                                                   },
+                                                                   {
+                                                                       "key":  "photo",
+                                                                       "type":  "file",
+                                                                       "src":  "../../backend/eval/photos/p02.png"
+                                                                   }
+                                                               ],
+                                                  "mode":  "formdata"
+                                              },
+                                     "method":  "POST",
+                                     "url":  {
+                                                 "host":  [
+                                                              "{{base}}"
+                                                          ],
+                                                 "raw":  "{{base}}/offers/generate-photo",
+                                                 "path":  [
+                                                              "offers",
+                                                              "generate-photo"
+                                                          ]
+                                             },
+                                     "header":  [
+
+                                                ]
+                                 },
+                     "name":  "13 - Photo vers offre (date inventee retiree)",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"200\", () =\u003e pm.response.to.have.status(200));",
+                                                                   "const j = pm.response.json();",
+                                                                   "pm.test(\"texte lu present\", () =\u003e pm.expect(j.texte_lu).to.be.a(\"string\").and.not.empty);",
+                                                                   "pm.test(\"date inventee retiree\", () =\u003e pm.expect(j.offre.date_fin).to.equal(null));",
+                                                                   "pm.test(\"alerte date_inventee\", () =\u003e pm.expect(j.alertes.map(a =\u003e a.code)).to.include(\"date_inventee\"));"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 }
+             ]
+}

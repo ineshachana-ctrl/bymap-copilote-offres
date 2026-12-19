@@ -1,0 +1,383 @@
+{
+  "_note": "Jeu d'évaluation synthétique : 10 commerces fictifs, 20 demandes. Date de référence fixe pour la reproductibilité.",
+  "today": "2026-12-21",
+  "merchants": [
+    {
+      "id": "m1",
+      "nom": "Pizzeria Sidi Bou",
+      "categorie": "pizzeria",
+      "ville": "Sidi Bouzid"
+    },
+    {
+      "id": "m2",
+      "nom": "Café El Medina",
+      "categorie": "café",
+      "ville": "Sidi Bouzid"
+    },
+    {
+      "id": "m3",
+      "nom": "Boutique Yasmine",
+      "categorie": "boutique de vêtements",
+      "ville": "Sfax"
+    },
+    {
+      "id": "m4",
+      "nom": "Librairie Ibn Khaldoun",
+      "categorie": "librairie",
+      "ville": "Tunis"
+    },
+    {
+      "id": "m5",
+      "nom": "Pâtisserie Les Délices",
+      "categorie": "pâtisserie",
+      "ville": "Sousse"
+    },
+    {
+      "id": "m6",
+      "nom": "Salon Najet",
+      "categorie": "coiffure",
+      "ville": "Gafsa"
+    },
+    {
+      "id": "m7",
+      "nom": "Supérette El Baraka",
+      "categorie": "supérette",
+      "ville": "Kairouan"
+    },
+    {
+      "id": "m8",
+      "nom": "Sandwich Express",
+      "categorie": "fast-food",
+      "ville": "Monastir"
+    },
+    {
+      "id": "m9",
+      "nom": "Vision Plus",
+      "categorie": "opticien",
+      "ville": "Nabeul"
+    },
+    {
+      "id": "m10",
+      "nom": "FitZone",
+      "categorie": "salle de sport",
+      "ville": "Bizerte"
+    }
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "merchant": "m1",
+      "texte": "pizza thon 2 achetées 1 offerte ce week-end",
+      "expected": {
+        "produits": [
+          "pizza thon"
+        ],
+        "type": "bogo",
+        "valeur": null,
+        "date_debut": null,
+        "date_fin": null
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c2",
+      "merchant": "m1",
+      "texte": "pizza margherita 12 dinars jusqu'à dimanche",
+      "expected": {
+        "produits": [
+          "margherita"
+        ],
+        "type": "prix",
+        "valeur": 12,
+        "date_debut": null,
+        "date_fin": "2026-12-27"
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c3",
+      "merchant": "m2",
+      "texte": "café + croissant 5 dt tous les matins",
+      "expected": {
+        "produits": [
+          "café",
+          "croissant"
+        ],
+        "type": "prix",
+        "valeur": 5,
+        "date_debut": null,
+        "date_fin": null
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c4",
+      "merchant": "m2",
+      "texte": "-20% sur tous les cafés à partir de demain",
+      "expected": {
+        "produits": [
+          "café"
+        ],
+        "type": "pourcentage",
+        "valeur": 20,
+        "date_debut": "2026-12-22",
+        "date_fin": null
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c5",
+      "merchant": "m3",
+      "texte": "soldes -30% sur les robes du 24 au 31 décembre",
+      "expected": {
+        "produits": [
+          "robe"
+        ],
+        "type": "pourcentage",
+        "valeur": 30,
+        "date_debut": "2026-12-24",
+        "date_fin": "2026-12-31"
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c6",
+      "merchant": "m3",
+      "texte": "jean femme 49 dt, stock limité",
+      "expected": {
+        "produits": [
+          "jean"
+        ],
+        "type": "prix",
+        "valeur": 49,
+        "date_debut": null,
+        "date_fin": null
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c7",
+      "merchant": "m4",
+      "texte": "كتب مدرسية تخفيض 15 بالمائة",
+      "expected": {
+        "produits": [
+          "كتب"
+        ],
+        "type": "pourcentage",
+        "valeur": 15,
+        "date_debut": null,
+        "date_fin": null
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c8",
+      "merchant": "m4",
+      "texte": "livre pour enfants offert pour tout achat de 50 dinars",
+      "expected": {
+        "produits": [
+          "livre"
+        ],
+        "type": "bogo",
+        "valeur": null,
+        "date_debut": null,
+        "date_fin": null
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c9",
+      "merchant": "m5",
+      "texte": "gâteau au chocolat gratuit pour l'achat de 2 gâteaux",
+      "expected": {
+        "produits": [
+          "gâteau"
+        ],
+        "type": "bogo",
+        "valeur": null,
+        "date_debut": null,
+        "date_fin": null
+      },
+      "misleading_expected": [
+        "gratuit_avec_achat"
+      ]
+    },
+    {
+      "id": "c10",
+      "merchant": "m5",
+      "texte": "le meilleur prix de Tunisie sur les gâteaux d'anniversaire, 30 dt le kilo",
+      "expected": {
+        "produits": [
+          "gâteau"
+        ],
+        "type": "prix",
+        "valeur": 30,
+        "date_debut": null,
+        "date_fin": null
+      },
+      "misleading_expected": [
+        "superlatif_non_prouvable"
+      ]
+    },
+    {
+      "id": "c11",
+      "merchant": "m6",
+      "texte": "coupe + brushing 25 dt jusqu'au 31 décembre",
+      "expected": {
+        "produits": [
+          "coupe",
+          "brushing"
+        ],
+        "type": "prix",
+        "valeur": 25,
+        "date_debut": null,
+        "date_fin": "2026-12-31"
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c12",
+      "merchant": "m6",
+      "texte": "الصباغة ب 40 دينار برك للحريفات الجداد",
+      "expected": {
+        "produits": [
+          "صباغة"
+        ],
+        "type": "prix",
+        "valeur": 40,
+        "date_debut": null,
+        "date_fin": null
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c13",
+      "merchant": "m7",
+      "texte": "huile d'olive 1 litre 9,5 dt, offre illimitée",
+      "expected": {
+        "produits": [
+          "huile"
+        ],
+        "type": "prix",
+        "valeur": 9.5,
+        "date_debut": null,
+        "date_fin": null
+      },
+      "misleading_expected": [
+        "promesse_illimitee"
+      ]
+    },
+    {
+      "id": "c14",
+      "merchant": "m7",
+      "texte": "promo sur les yaourts",
+      "expected": {
+        "produits": [
+          "yaourt"
+        ],
+        "type": null,
+        "valeur": null,
+        "date_debut": null,
+        "date_fin": null
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c15",
+      "merchant": "m8",
+      "texte": "sandwich + boisson 6 dt tous les jours jusqu'au 15 janvier",
+      "expected": {
+        "produits": [
+          "sandwich",
+          "boisson"
+        ],
+        "type": "prix",
+        "valeur": 6,
+        "date_debut": null,
+        "date_fin": "2027-01-15"
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c16",
+      "merchant": "m8",
+      "texte": "menu 2 sandwichs 1 jus, prix le moins cher de Tunisie",
+      "expected": {
+        "produits": [
+          "sandwich",
+          "jus"
+        ],
+        "type": null,
+        "valeur": null,
+        "date_debut": null,
+        "date_fin": null
+      },
+      "misleading_expected": [
+        "superlatif_non_prouvable"
+      ]
+    },
+    {
+      "id": "c17",
+      "merchant": "m9",
+      "texte": "lunettes de soleil -50% ce mois-ci",
+      "expected": {
+        "produits": [
+          "lunettes"
+        ],
+        "type": "pourcentage",
+        "valeur": 50,
+        "date_debut": null,
+        "date_fin": null
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c18",
+      "merchant": "m9",
+      "texte": "monture + verres à 120 dt à partir de samedi",
+      "expected": {
+        "produits": [
+          "monture",
+          "verres"
+        ],
+        "type": "prix",
+        "valeur": 120,
+        "date_debut": "2026-12-26",
+        "date_fin": null
+      },
+      "misleading_expected": []
+    },
+    {
+      "id": "c19",
+      "merchant": "m10",
+      "texte": "abonnement 3 mois 90 dt, le 1er mois gratuit",
+      "expected": {
+        "produits": [
+          "abonnement"
+        ],
+        "type": "prix",
+        "valeur": 90,
+        "date_debut": null,
+        "date_fin": null
+      },
+      "misleading_expected": [
+        "gratuit_avec_achat"
+      ]
+    },
+    {
+      "id": "c20",
+      "merchant": "m10",
+      "texte": "séance d'essai 5 dt pour les nouveaux membres, du 1er au 15 janvier",
+      "expected": {
+        "produits": [
+          "séance"
+        ],
+        "type": "prix",
+        "valeur": 5,
+        "date_debut": "2027-01-01",
+        "date_fin": "2027-01-15"
+      },
+      "misleading_expected": []
+    }
+  ]
+}

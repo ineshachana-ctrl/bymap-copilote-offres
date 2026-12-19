@@ -1,0 +1,52 @@
+### Extension VS Code « REST Client » : cliquez sur « Send Request » au-dessus de chaque requête.
+@base = http://localhost:8000
+
+### Santé
+GET {{base}}/health
+
+### Générer une offre (cas du sujet)
+POST {{base}}/offers/generate
+Content-Type: application/json
+
+{
+  "merchant": {"nom": "Pizzeria Sidi Bou", "categorie": "pizzeria", "ville": "Sidi Bouzid"},
+  "texte": "pizza thon 2 achetées 1 offerte ce week-end"
+}
+
+### Piège : « gratuit » avec achat
+POST {{base}}/offers/generate
+Content-Type: application/json
+
+{
+  "merchant": {"nom": "Pâtisserie Les Délices", "categorie": "pâtisserie", "ville": "Sousse"},
+  "texte": "gâteau au chocolat gratuit pour l'achat de 2 gâteaux"
+}
+
+### Historique
+GET {{base}}/offers
+
+### Photo -> offre (remplacer le chemin de l'image)
+POST {{base}}/offers/generate-photo
+Content-Type: multipart/form-data; boundary=----bymap
+
+------bymap
+Content-Disposition: form-data; name="nom"
+
+Café Lila
+------bymap
+Content-Disposition: form-data; name="categorie"
+
+café
+------bymap
+Content-Disposition: form-data; name="ville"
+
+Tunis
+------bymap
+Content-Disposition: form-data; name="photo"; filename="p02.png"
+Content-Type: image/png
+
+< ../backend/eval/photos/p02.png
+------bymap--
+
+### Publier une offre validée (remplacer 1 par l'id)
+POST {{base}}/offers/1/publish

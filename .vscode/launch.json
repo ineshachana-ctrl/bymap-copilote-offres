@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Backend (FastAPI)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--reload", "--port", "8000"],
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/backend/.env"
+    },
+    {
+      "name": "Backend de démonstration (LLM simulé)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "tests.fake_server",
+      "cwd": "${workspaceFolder}/backend"
+    }
+  ]
+}

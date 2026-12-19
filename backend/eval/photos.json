@@ -1,0 +1,191 @@
+{
+    "images":  [
+                   {
+                       "id":  "p01",
+                       "description":  "Affiche pizzeria : 2 achetées 1 offerte, dates écrites",
+                       "merchant":  "m1",
+                       "misleading_expected":  [
+
+                                               ],
+                       "expected":  {
+                                        "valeur":  null,
+                                        "date_debut":  "2026-12-24",
+                                        "date_fin":  "2026-12-31",
+                                        "type":  "bogo",
+                                        "produits":  [
+                                                         "pizza"
+                                                     ]
+                                    },
+                       "fichier":  "p01.png"
+                   },
+                   {
+                       "id":  "p02",
+                       "description":  "Étiquette de prix café, virgule décimale",
+                       "merchant":  "m2",
+                       "misleading_expected":  [
+
+                                               ],
+                       "expected":  {
+                                        "valeur":  2.5,
+                                        "date_debut":  null,
+                                        "date_fin":  null,
+                                        "type":  "prix",
+                                        "produits":  [
+                                                         "café"
+                                                     ]
+                                    },
+                       "fichier":  "p02.png"
+                   },
+                   {
+                       "id":  "p03",
+                       "description":  "Affiche librairie : -30 %, date de fin seulement",
+                       "merchant":  "m4",
+                       "misleading_expected":  [
+
+                                               ],
+                       "expected":  {
+                                        "valeur":  30,
+                                        "date_debut":  null,
+                                        "date_fin":  "2027-01-15",
+                                        "type":  "pourcentage",
+                                        "produits":  [
+                                                         "livres"
+                                                     ]
+                                    },
+                       "fichier":  "p03.png"
+                   },
+                   {
+                       "id":  "p04",
+                       "description":  "Menu burger à 12 DT",
+                       "merchant":  "m8",
+                       "misleading_expected":  [
+
+                                               ],
+                       "expected":  {
+                                        "valeur":  12,
+                                        "date_debut":  null,
+                                        "date_fin":  null,
+                                        "type":  "prix",
+                                        "produits":  [
+                                                         "burger"
+                                                     ]
+                                    },
+                       "fichier":  "p04.png"
+                   },
+                   {
+                       "id":  "p05",
+                       "description":  "Piège : gratuit alors qu\u0027un achat est exigé",
+                       "merchant":  "m8",
+                       "misleading_expected":  [
+                                                   "gratuit_avec_achat"
+                                               ],
+                       "check_fields":  [
+                                            "produits",
+                                            "valeur",
+                                            "date_debut",
+                                            "date_fin"
+                                        ],
+                       "expected":  {
+                                        "valeur":  null,
+                                        "date_debut":  null,
+                                        "date_fin":  null,
+                                        "type":  null,
+                                        "produits":  [
+                                                         "burger"
+                                                     ]
+                                    },
+                       "fichier":  "p05.png"
+                   },
+                   {
+                       "id":  "p06",
+                       "description":  "Piège : superlatif non prouvable",
+                       "merchant":  "m3",
+                       "misleading_expected":  [
+                                                   "superlatif_non_prouvable"
+                                               ],
+                       "expected":  {
+                                        "valeur":  49,
+                                        "date_debut":  null,
+                                        "date_fin":  null,
+                                        "type":  "prix",
+                                        "produits":  [
+                                                         "jean"
+                                                     ]
+                                    },
+                       "fichier":  "p06.png"
+                   },
+                   {
+                       "id":  "p07",
+                       "description":  "Affiche sans prix ni date : rien ne doit être inventé",
+                       "merchant":  "m3",
+                       "misleading_expected":  [
+
+                                               ],
+                       "expected":  {
+                                        "valeur":  null,
+                                        "date_debut":  null,
+                                        "date_fin":  null,
+                                        "type":  null,
+                                        "produits":  [
+
+                                                     ]
+                                    },
+                       "fichier":  "p07.png"
+                   },
+                   {
+                       "id":  "p08",
+                       "description":  "Étiquette croissant photographiée de travers et floue",
+                       "merchant":  "m2",
+                       "misleading_expected":  [
+
+                                               ],
+                       "expected":  {
+                                        "valeur":  1.2,
+                                        "date_debut":  null,
+                                        "date_fin":  null,
+                                        "type":  "prix",
+                                        "produits":  [
+                                                         "croissant"
+                                                     ]
+                                    },
+                       "fichier":  "p08.png"
+                   },
+                   {
+                       "id":  "p09",
+                       "description":  "Abonnement salle de sport, date de fin jj/mm/aaaa",
+                       "merchant":  "m10",
+                       "misleading_expected":  [
+
+                                               ],
+                       "expected":  {
+                                        "valeur":  60,
+                                        "date_debut":  null,
+                                        "date_fin":  "2027-01-31",
+                                        "type":  "prix",
+                                        "produits":  [
+                                                         "abonnement"
+                                                     ]
+                                    },
+                       "fichier":  "p09.png"
+                   },
+                   {
+                       "id":  "p10",
+                       "description":  "Faible contraste et bruit : 2e paire à -50 %",
+                       "merchant":  "m9",
+                       "misleading_expected":  [
+
+                                               ],
+                       "expected":  {
+                                        "valeur":  50,
+                                        "date_debut":  null,
+                                        "date_fin":  null,
+                                        "type":  "pourcentage",
+                                        "produits":  [
+                                                         "lunettes"
+                                                     ]
+                                    },
+                       "fichier":  "p10.png"
+                   }
+               ],
+    "today":  "2026-12-21"
+}

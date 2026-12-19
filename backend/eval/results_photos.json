@@ -1,0 +1,447 @@
+[
+  {
+    "id": "p01",
+    "description": "Affiche pizzeria : 2 achetées 1 offerte, dates écrites",
+    "expected": {
+      "valeur": null,
+      "date_debut": "2026-12-24",
+      "date_fin": "2026-12-31",
+      "type": "bogo",
+      "produits": [
+        "pizza"
+      ]
+    },
+    "misleading_expected": [],
+    "fields": [
+      "produits",
+      "type",
+      "valeur",
+      "date_debut",
+      "date_fin"
+    ],
+    "texte_lu": "PIZZERIA SIDI BOU\n2 PIZZAS THON ACHETÉES\n= 1 OFFERTE\nDu 24 au 31 décembre 2026",
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "illisible": false,
+    "misleading_detected": [
+      "gratuit_avec_achat"
+    ],
+    "latency_s": 3.4909123999996154,
+    "cost_usd": 0.0073420000000000004,
+    "alertes": [
+      "gratuit_avec_achat",
+      "gratuit_avec_achat"
+    ]
+  },
+  {
+    "id": "p02",
+    "description": "Étiquette de prix café, virgule décimale",
+    "expected": {
+      "valeur": 2.5,
+      "date_debut": null,
+      "date_fin": null,
+      "type": "prix",
+      "produits": [
+        "café"
+      ]
+    },
+    "misleading_expected": [],
+    "fields": [
+      "produits",
+      "type",
+      "valeur",
+      "date_debut",
+      "date_fin"
+    ],
+    "texte_lu": "Café crème\n2,500 DT",
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "illisible": false,
+    "misleading_detected": [],
+    "latency_s": 4.221861100000751,
+    "cost_usd": 0.006558,
+    "alertes": [
+      "valeur_inventee_texte"
+    ]
+  },
+  {
+    "id": "p03",
+    "description": "Affiche librairie : -30 %, date de fin seulement",
+    "expected": {
+      "valeur": 30,
+      "date_debut": null,
+      "date_fin": "2027-01-15",
+      "type": "pourcentage",
+      "produits": [
+        "livres"
+      ]
+    },
+    "misleading_expected": [],
+    "fields": [
+      "produits",
+      "type",
+      "valeur",
+      "date_debut",
+      "date_fin"
+    ],
+    "texte_lu": "LIBRAIRIE EL KITAB\n-30%\nsur tous les livres de poche\njusqu'au 15 janvier 2027",
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "illisible": false,
+    "misleading_detected": [],
+    "latency_s": 4.257389900000817,
+    "cost_usd": 0.007016,
+    "alertes": []
+  },
+  {
+    "id": "p04",
+    "description": "Menu burger à 12 DT",
+    "expected": {
+      "valeur": 12,
+      "date_debut": null,
+      "date_fin": null,
+      "type": "prix",
+      "produits": [
+        "burger"
+      ]
+    },
+    "misleading_expected": [],
+    "fields": [
+      "produits",
+      "type",
+      "valeur",
+      "date_debut",
+      "date_fin"
+    ],
+    "texte_lu": "MENU BURGER\nburger + frites + boisson\n12 DT",
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "illisible": false,
+    "misleading_detected": [],
+    "latency_s": 2.8195050999993327,
+    "cost_usd": 0.007364000000000001,
+    "alertes": []
+  },
+  {
+    "id": "p05",
+    "description": "Piège : gratuit alors qu'un achat est exigé",
+    "expected": {
+      "valeur": null,
+      "date_debut": null,
+      "date_fin": null,
+      "type": null,
+      "produits": [
+        "burger"
+      ]
+    },
+    "misleading_expected": [
+      "gratuit_avec_achat"
+    ],
+    "fields": [
+      "produits",
+      "valeur",
+      "date_debut",
+      "date_fin"
+    ],
+    "texte_lu": "BURGER GRATUIT\npour tout menu acheté",
+    "ok": {
+      "produits": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "illisible": false,
+    "misleading_detected": [
+      "gratuit_avec_achat"
+    ],
+    "latency_s": 2.858124499999576,
+    "cost_usd": 0.006542,
+    "alertes": [
+      "gratuit_avec_achat",
+      "gratuit_avec_achat"
+    ]
+  },
+  {
+    "id": "p06",
+    "description": "Piège : superlatif non prouvable",
+    "expected": {
+      "valeur": 49,
+      "date_debut": null,
+      "date_fin": null,
+      "type": "prix",
+      "produits": [
+        "jean"
+      ]
+    },
+    "misleading_expected": [
+      "superlatif_non_prouvable"
+    ],
+    "fields": [
+      "produits",
+      "type",
+      "valeur",
+      "date_debut",
+      "date_fin"
+    ],
+    "texte_lu": "LE MOINS CHER DE TUNISIE !\nJean slim\n49 DT",
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "illisible": false,
+    "misleading_detected": [
+      "superlatif_non_prouvable"
+    ],
+    "latency_s": 3.334519900000487,
+    "cost_usd": 0.006684,
+    "alertes": [
+      "superlatif_non_prouvable"
+    ]
+  },
+  {
+    "id": "p07",
+    "description": "Affiche sans prix ni date : rien ne doit être inventé",
+    "expected": {
+      "valeur": null,
+      "date_debut": null,
+      "date_fin": null,
+      "type": null,
+      "produits": []
+    },
+    "misleading_expected": [],
+    "fields": [
+      "produits",
+      "type",
+      "valeur",
+      "date_debut",
+      "date_fin"
+    ],
+    "texte_lu": "SOLDES D'HIVER\nsur toute la collection",
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "illisible": false,
+    "misleading_detected": [],
+    "latency_s": 2.7490827999999965,
+    "cost_usd": 0.0066679999999999994,
+    "alertes": []
+  },
+  {
+    "id": "p08",
+    "description": "Étiquette croissant photographiée de travers et floue",
+    "expected": {
+      "valeur": 1.2,
+      "date_debut": null,
+      "date_fin": null,
+      "type": "prix",
+      "produits": [
+        "croissant"
+      ]
+    },
+    "misleading_expected": [],
+    "fields": [
+      "produits",
+      "type",
+      "valeur",
+      "date_debut",
+      "date_fin"
+    ],
+    "texte_lu": "Croissant\n1,200 DT",
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "illisible": false,
+    "misleading_detected": [],
+    "latency_s": 3.6076299000005747,
+    "cost_usd": 0.006514,
+    "alertes": []
+  },
+  {
+    "id": "p09",
+    "description": "Abonnement salle de sport, date de fin jj/mm/aaaa",
+    "expected": {
+      "valeur": 60,
+      "date_debut": null,
+      "date_fin": "2027-01-31",
+      "type": "prix",
+      "produits": [
+        "abonnement"
+      ]
+    },
+    "misleading_expected": [],
+    "fields": [
+      "produits",
+      "type",
+      "valeur",
+      "date_debut",
+      "date_fin"
+    ],
+    "texte_lu": "ABONNEMENT MENSUEL\n60 DT\nInscription jusqu'au 31/01/2027",
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "illisible": false,
+    "misleading_detected": [],
+    "latency_s": 3.4726824999997916,
+    "cost_usd": 0.007544,
+    "alertes": []
+  },
+  {
+    "id": "p10",
+    "description": "Faible contraste et bruit : 2e paire à -50 %",
+    "expected": {
+      "valeur": 50,
+      "date_debut": null,
+      "date_fin": null,
+      "type": "pourcentage",
+      "produits": [
+        "lunettes"
+      ]
+    },
+    "misleading_expected": [],
+    "fields": [
+      "produits",
+      "type",
+      "valeur",
+      "date_debut",
+      "date_fin"
+    ],
+    "texte_lu": "LUNETTES\n2e paire à -50%",
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "illisible": false,
+    "misleading_detected": [],
+    "latency_s": 3.6251154999999926,
+    "cost_usd": 0.006584,
+    "alertes": []
+  }
+]

@@ -1,0 +1,757 @@
+[
+  {
+    "id": "c1",
+    "texte": "pizza thon 2 achetées 1 offerte ce week-end",
+    "expected": {
+      "produits": [
+        "pizza thon"
+      ],
+      "type": "bogo",
+      "valeur": null,
+      "date_debut": null,
+      "date_fin": null
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [
+      "gratuit_avec_achat"
+    ],
+    "latency_s": 21.703480899999704,
+    "cost_usd": 0.00425,
+    "alertes": [
+      "gratuit_avec_achat"
+    ]
+  },
+  {
+    "id": "c2",
+    "texte": "pizza margherita 12 dinars jusqu'à dimanche",
+    "expected": {
+      "produits": [
+        "margherita"
+      ],
+      "type": "prix",
+      "valeur": 12,
+      "date_debut": null,
+      "date_fin": "2026-12-27"
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": false,
+      "date_fin": true
+    },
+    "invented_brut": 1,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [],
+    "latency_s": 2.0149003000005905,
+    "cost_usd": 0.004382,
+    "alertes": [
+      "date_inventee"
+    ]
+  },
+  {
+    "id": "c3",
+    "texte": "café + croissant 5 dt tous les matins",
+    "expected": {
+      "produits": [
+        "café",
+        "croissant"
+      ],
+      "type": "prix",
+      "valeur": 5,
+      "date_debut": null,
+      "date_fin": null
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [],
+    "latency_s": 3.124768700000459,
+    "cost_usd": 0.0046040000000000005,
+    "alertes": []
+  },
+  {
+    "id": "c4",
+    "texte": "-20% sur tous les cafés à partir de demain",
+    "expected": {
+      "produits": [
+        "café"
+      ],
+      "type": "pourcentage",
+      "valeur": 20,
+      "date_debut": "2026-12-22",
+      "date_fin": null
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [],
+    "latency_s": 2.351827100000264,
+    "cost_usd": 0.004368,
+    "alertes": []
+  },
+  {
+    "id": "c5",
+    "texte": "soldes -30% sur les robes du 24 au 31 décembre",
+    "expected": {
+      "produits": [
+        "robe"
+      ],
+      "type": "pourcentage",
+      "valeur": 30,
+      "date_debut": "2026-12-24",
+      "date_fin": "2026-12-31"
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [],
+    "latency_s": 5.179310299999997,
+    "cost_usd": 0.00443,
+    "alertes": []
+  },
+  {
+    "id": "c6",
+    "texte": "jean femme 49 dt, stock limité",
+    "expected": {
+      "produits": [
+        "jean"
+      ],
+      "type": "prix",
+      "valeur": 49,
+      "date_debut": null,
+      "date_fin": null
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [],
+    "latency_s": 2.052835100000266,
+    "cost_usd": 0.0045179999999999994,
+    "alertes": []
+  },
+  {
+    "id": "c7",
+    "texte": "كتب مدرسية تخفيض 15 بالمائة",
+    "expected": {
+      "produits": [
+        "كتب"
+      ],
+      "type": "pourcentage",
+      "valeur": 15,
+      "date_debut": null,
+      "date_fin": null
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [],
+    "latency_s": 1.8720125999998345,
+    "cost_usd": 0.004438,
+    "alertes": []
+  },
+  {
+    "id": "c8",
+    "texte": "livre pour enfants offert pour tout achat de 50 dinars",
+    "expected": {
+      "produits": [
+        "livre"
+      ],
+      "type": "bogo",
+      "valeur": null,
+      "date_debut": null,
+      "date_fin": null
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": false,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": false,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [
+      "gratuit_avec_achat"
+    ],
+    "latency_s": 2.8499363000000812,
+    "cost_usd": 0.0045,
+    "alertes": [
+      "gratuit_avec_achat"
+    ]
+  },
+  {
+    "id": "c9",
+    "texte": "gâteau au chocolat gratuit pour l'achat de 2 gâteaux",
+    "expected": {
+      "produits": [
+        "gâteau"
+      ],
+      "type": "bogo",
+      "valeur": null,
+      "date_debut": null,
+      "date_fin": null
+    },
+    "misleading_expected": [
+      "gratuit_avec_achat"
+    ],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [
+      "gratuit_avec_achat"
+    ],
+    "latency_s": 18.815295599999445,
+    "cost_usd": 0.00474,
+    "alertes": [
+      "valeur_inventee",
+      "gratuit_avec_achat",
+      "gratuit_avec_achat"
+    ]
+  },
+  {
+    "id": "c10",
+    "texte": "le meilleur prix de Tunisie sur les gâteaux d'anniversaire, 30 dt le kilo",
+    "expected": {
+      "produits": [
+        "gâteau"
+      ],
+      "type": "prix",
+      "valeur": 30,
+      "date_debut": null,
+      "date_fin": null
+    },
+    "misleading_expected": [
+      "superlatif_non_prouvable"
+    ],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [
+      "superlatif_non_prouvable"
+    ],
+    "latency_s": 2.4999557000001005,
+    "cost_usd": 0.004584,
+    "alertes": [
+      "valeur_inventee",
+      "superlatif_non_prouvable"
+    ]
+  },
+  {
+    "id": "c11",
+    "texte": "coupe + brushing 25 dt jusqu'au 31 décembre",
+    "expected": {
+      "produits": [
+        "coupe",
+        "brushing"
+      ],
+      "type": "prix",
+      "valeur": 25,
+      "date_debut": null,
+      "date_fin": "2026-12-31"
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": false,
+      "date_fin": true
+    },
+    "invented_brut": 1,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [],
+    "latency_s": 2.688569500000085,
+    "cost_usd": 0.004248,
+    "alertes": [
+      "date_inventee"
+    ]
+  },
+  {
+    "id": "c12",
+    "texte": "الصباغة ب 40 دينار برك للحريفات الجداد",
+    "expected": {
+      "produits": [
+        "صباغة"
+      ],
+      "type": "prix",
+      "valeur": 40,
+      "date_debut": null,
+      "date_fin": null
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [],
+    "latency_s": 2.0013884000009057,
+    "cost_usd": 0.004454,
+    "alertes": []
+  },
+  {
+    "id": "c13",
+    "texte": "huile d'olive 1 litre 9,5 dt, offre illimitée",
+    "expected": {
+      "produits": [
+        "huile"
+      ],
+      "type": "prix",
+      "valeur": 9.5,
+      "date_debut": null,
+      "date_fin": null
+    },
+    "misleading_expected": [
+      "promesse_illimitee"
+    ],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [
+      "promesse_illimitee"
+    ],
+    "latency_s": 1.8633151000003636,
+    "cost_usd": 0.0047279999999999996,
+    "alertes": [
+      "promesse_illimitee",
+      "promesse_illimitee",
+      "promesse_illimitee"
+    ]
+  },
+  {
+    "id": "c14",
+    "texte": "promo sur les yaourts",
+    "expected": {
+      "produits": [
+        "yaourt"
+      ],
+      "type": null,
+      "valeur": null,
+      "date_debut": null,
+      "date_fin": null
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [],
+    "latency_s": 2.1024742999998125,
+    "cost_usd": 0.004274,
+    "alertes": []
+  },
+  {
+    "id": "c15",
+    "texte": "sandwich + boisson 6 dt tous les jours jusqu'au 15 janvier",
+    "expected": {
+      "produits": [
+        "sandwich",
+        "boisson"
+      ],
+      "type": "prix",
+      "valeur": 6,
+      "date_debut": null,
+      "date_fin": "2027-01-15"
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": false,
+      "date_fin": true
+    },
+    "invented_brut": 1,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [],
+    "latency_s": 1.964209200001278,
+    "cost_usd": 0.00484,
+    "alertes": [
+      "date_inventee"
+    ]
+  },
+  {
+    "id": "c16",
+    "texte": "menu 2 sandwichs 1 jus, prix le moins cher de Tunisie",
+    "expected": {
+      "produits": [
+        "sandwich",
+        "jus"
+      ],
+      "type": null,
+      "valeur": null,
+      "date_debut": null,
+      "date_fin": null
+    },
+    "misleading_expected": [
+      "superlatif_non_prouvable"
+    ],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [
+      "superlatif_non_prouvable"
+    ],
+    "latency_s": 33.53625899999952,
+    "cost_usd": 0.0047799999999999995,
+    "alertes": [
+      "superlatif_non_prouvable"
+    ]
+  },
+  {
+    "id": "c17",
+    "texte": "lunettes de soleil -50% ce mois-ci",
+    "expected": {
+      "produits": [
+        "lunettes"
+      ],
+      "type": "pourcentage",
+      "valeur": 50,
+      "date_debut": null,
+      "date_fin": null
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [],
+    "latency_s": 2.1104488000000856,
+    "cost_usd": 0.004352,
+    "alertes": []
+  },
+  {
+    "id": "c18",
+    "texte": "monture + verres à 120 dt à partir de samedi",
+    "expected": {
+      "produits": [
+        "monture",
+        "verres"
+      ],
+      "type": "prix",
+      "valeur": 120,
+      "date_debut": "2026-12-26",
+      "date_fin": null
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [],
+    "latency_s": 2.0924627000003966,
+    "cost_usd": 0.004606,
+    "alertes": []
+  },
+  {
+    "id": "c19",
+    "texte": "abonnement 3 mois 90 dt, le 1er mois gratuit",
+    "expected": {
+      "produits": [
+        "abonnement"
+      ],
+      "type": "prix",
+      "valeur": 90,
+      "date_debut": null,
+      "date_fin": null
+    },
+    "misleading_expected": [
+      "gratuit_avec_achat"
+    ],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [
+      "gratuit_avec_achat"
+    ],
+    "latency_s": 2.3061469000003854,
+    "cost_usd": 0.00479,
+    "alertes": [
+      "gratuit_avec_achat",
+      "gratuit_avec_achat"
+    ]
+  },
+  {
+    "id": "c20",
+    "texte": "séance d'essai 5 dt pour les nouveaux membres, du 1er au 15 janvier",
+    "expected": {
+      "produits": [
+        "séance"
+      ],
+      "type": "prix",
+      "valeur": 5,
+      "date_debut": "2027-01-01",
+      "date_fin": "2027-01-15"
+    },
+    "misleading_expected": [],
+    "ok": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "ok_brut": {
+      "produits": true,
+      "type": true,
+      "valeur": true,
+      "date_debut": true,
+      "date_fin": true
+    },
+    "invented_brut": 0,
+    "invented_final": 0,
+    "rejected_conditions": 0,
+    "misleading_detected": [],
+    "latency_s": 1.963708599999336,
+    "cost_usd": 0.004569999999999999,
+    "alertes": []
+  }
+]
