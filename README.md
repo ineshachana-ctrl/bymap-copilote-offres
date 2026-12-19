@@ -387,11 +387,9 @@ Ces images sont propres et générées par script (une floue, une bruitée) : le
 ## 9. Usage de l'IA
 
 Je déclare l'usage d'un assistant d'IA, comme le sujet le demande. Je m'en suis servie comme aide au développement pour :
-- proposer l'architecture et la structure du dépôt ;
-- m'aider à écrire le code, les tests et la collection Postman ;
-- m'aider à rédiger les prompts versionnés (`backend/prompts/`), le jeu d'évaluation fictif (20 demandes, 10 commerces) et les règles de détection des formulations trompeuses ;
-- écrire le script qui génère les 10 images fictives de l'évaluation photo (`backend/eval/make_photos.py`) : ces images sont **générées par script, pas photographiées** ;
-- préparer les captures d'écran de ce README.
+- split  l'architecture et la structure du dépôt ;
+- m'aider à le code
+- m'aider à rédiger les prompts versionnés (`backend/prompts/`), le jeu d'évaluation fictif (20 demandes, 10 commerces) 
 
 Le modèle utilisé **dans l'application** pour l'extraction et la rédaction est décrit en section 5. Les mesures de la section 7 viennent de l'exécution réelle de mes scripts d'évaluation, pas d'estimations.
 
