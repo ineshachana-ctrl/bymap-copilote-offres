@@ -8,7 +8,7 @@ Le point central de mon travail : **le copilote n'invente jamais** un prix, une 
 
 ![Écran de revue, mode jour](docs/screenshots/02-revue.png)
 
-**Vidéo de démonstration (1 min 18)** : [docs/demo.mp4](https://github.com/ineshachana-ctrl/bymap-copilote-offres/blob/main/docs/demo.mp4)
+**Vidéo de démonstration (1 min 18)** : [docs/demo.mp4](https://github.com/ineshachana-ctrl/bymap-copilote-offres/raw/main/docs/demo.mp4)
 
 ## Sommaire
 
